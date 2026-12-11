@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mohammed Umar N — AI Trainer & Prompt Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #050505;
+      --bg-elevated: #0b0b0d;
+      --card: #0f0f12;
+      --card-hover: #141419;
+      --crimson: #e11d48;
+      --crimson-bright: #ff2a55;
+      --crimson-dim: rgba(225, 29, 72, 0.14);
+      --green: #22c55e;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --dim: #71717a;
+      --border: #27272a;
+      --border-crimson: rgba(225, 29, 72, 0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+      overflow-x: hidden;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(5, 5, 5, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-badge {
+      background: var(--crimson);
+      color: #fff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      padding: 0.28rem 0.48rem;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .brand-name {
+      font-size: 1rem;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.8rem;
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding: 0.35rem 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--bg-elevated);
+    }
+
+    .dot-green {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .dot-crimson {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--crimson-bright);
+      box-shadow: 0 0 8px var(--crimson-bright);
+      display: inline-block;
+    }
+
+    .dispatch-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.5rem 0.95rem;
+      background: var(--crimson);
+      color: #fff;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+      transition: 0.2s;
+    }
+
+    .dispatch-btn:hover {
+      background: var(--crimson-bright);
+    }
+
+    /* Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem;
+    }
+
+    .divider {
+      border-top: 1px solid var(--border);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 3rem;
+      align-items: start;
+      padding-top: 3.5rem;
+      padding-bottom: 4.5rem;
+    }
+
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      color: var(--dim);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .hello-line {
+      font-size: 1.35rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .hero-name {
+      font-size: clamp(3.2rem, 6.5vw, 5.2rem);
+      font-weight: 900;
+      line-height: 0.98;
+      letter-spacing: -0.03em;
+      margin: 0.25rem 0 1.2rem;
+    }
+
+    .hero-name span {
+      color: var(--crimson);
+    }
+
+    .role-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--text);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 1.04rem;
+      max-width: 570px;
+      margin-bottom: 2rem;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .btn-primary {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.9rem 1.45rem;
+      background: var(--crimson);
+      color: #fff;
+      border-radius: 4px;
+      border: 1px solid var(--crimson);
+      transition: 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--crimson-bright);
+    }
+
+    .btn-secondary {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.9rem 1.45rem;
+      background: transparent;
+      color: var(--text);
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      transition: 0.2s;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--crimson);
+      color: var(--crimson-bright);
+    }
+
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .metric-box {
+      padding: 1rem 1.15rem;
+      border-right: 1px solid var(--border);
+    }
+
+    .metric-box:last-child {
+      border-right: none;
+    }
+
+    .metric-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .metric-label {
+      font-size: 0.78rem;
+      color: var(--dim);
+      margin-top: 0.15rem;
+    }
+
+    /* Hero Right Column */
+    .hero-right {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .identity-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .photo-stage {
+      position: relative;
+      width: 100%;
+      height: 330px;
+      background: radial-gradient(circle at top, #1f1116, #09090b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      display: block;
+    }
+
+    .photo-fallback {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1.5rem;
+      gap: 0.75rem;
+    }
+
+    .photo-fallback.active {
+      display: flex;
+    }
+
+    .upload-trigger {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 5;
+      background: rgba(5, 5, 5, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .upload-trigger:hover {
+      border-color: var(--crimson);
+      color: var(--crimson-bright);
+    }
+
+    .identity-footer {
+      padding: 1rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+
+    .identity-footer strong {
+      font-size: 1rem;
+      display: block;
+    }
+
+    .active-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--crimson-bright);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .runtime-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.95rem 1.15rem;
+      transition: 0.2s;
+    }
+
+    .runtime-card:hover {
+      border-color: var(--border-crimson);
+      background: var(--card-hover);
+    }
+
+    .runtime-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--crimson-bright);
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.08em;
+    }
+
+    .runtime-card h4 {
+      font-size: 0.98rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .runtime-card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .tech-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .tech-chip {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      padding: 0.32rem 0.65rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    .sec-index {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--crimson-bright);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.6rem;
+    }
+
+    .sec-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--dim);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+    }
+
+    .sec-title {
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.65rem;
+    }
+
+    .sec-sub {
+      color: var(--muted);
+      max-width: 680px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* About Grid */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      font-size: 0.98rem;
+    }
+
+    .quote-box {
+      border-left: 3px solid var(--crimson);
+      background: var(--bg-elevated);
+      padding: 1.2rem 1.4rem;
+      margin-top: 1.5rem;
+      font-style: italic;
+      color: var(--text);
+      font-size: 0.96rem;
+    }
+
+    .pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .pillar-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: 42px 1fr;
+      gap: 1rem;
+      align-items: start;
+    }
+
+    .pillar-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--crimson);
+    }
+
+    .pillar-card h4 {
+      font-size: 1rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .pillar-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Flagship Project */
+    .flagship-main {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .flagship-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .flagship-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--crimson-bright);
+      letter-spacing: 0.08em;
+    }
+
+    .hardware-line {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--dim);
+    }
+
+    .flagship-main h3 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      margin-bottom: 0.75rem;
+    }
+
+    .flagship-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.9rem;
+      margin: 1.5rem 0;
+    }
+
+    .f-stat {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.85rem 1rem;
+    }
+
+    .f-stat strong {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      display: block;
+      color: var(--text);
+    }
+
+    .f-stat span {
+      font-size: 0.78rem;
+      color: var(--dim);
+    }
+
+    /* Interactive Stack */
+    .stack-header {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .layer-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .layer-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      padding: 0.45rem 0.8rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .layer-btn.active,
+    .layer-btn:hover {
+      border-color: var(--crimson);
+      background: var(--crimson-dim);
+      color: #fff;
+    }
+
+    .layer-detail {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-crimson);
+      border-radius: 6px;
+      padding: 1.25rem;
+    }
+
+    .layer-detail .layer-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--crimson-bright);
+      margin-bottom: 0.35rem;
+    }
+
+    .layer-detail h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .layer-detail p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .sub-flagships {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .sub-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sub-card:hover {
+      border-color: var(--border-crimson);
+    }
+
+    .sub-cat {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--crimson-bright);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.45rem;
+    }
+
+    .sub-card h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .sub-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    .sub-list {
+      list-style: none;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 1.1rem;
+    }
+
+    .sub-list li::before {
+      content: "› ";
+      color: var(--crimson);
+      font-weight: 700;
+    }
+
+    /* Systems Matrix */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .filter-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.5rem 0.95rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--crimson);
+      border-color: var(--crimson);
+      color: #fff;
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .sys-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.45rem;
+      transition: 0.2s;
+    }
+
+    .sys-card:hover {
+      border-color: var(--border-crimson);
+      transform: translateY(-2px);
+    }
+
+    .sys-card.hidden {
+      display: none;
+    }
+
+    .sys-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .sys-domain {
+      color: var(--crimson-bright);
+    }
+
+    .sys-id {
+      color: var(--dim);
+    }
+
+    .sys-card h4 {
+      font-size: 1.1rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .sys-card p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Contact */
+    .contact-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+
+    .contact-box h2 {
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 1.8rem;
+    }
+
+    .email-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 0.65rem 1rem;
+      border-radius: 6px;
+      margin-bottom: 1.75rem;
+    }
+
+    .email-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+    }
+
+    .copy-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--crimson);
+      color: #fff;
+      border: none;
+      padding: 0.45rem 0.85rem;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--crimson-bright);
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .social-row a:hover {
+      color: var(--crimson-bright);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 2rem 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--dim);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--crimson);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      padding: 0.75rem 1.1rem;
+      border-radius: 6px;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: 0.25s;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .hero,
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links,
+      .status-pill {
+        display: none;
+      }
+      .hero-metrics {
+        grid-template-columns: 1fr;
+      }
+      .metric-box {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .metric-box:last-child {
+        border-bottom: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-wrap">
+      <a href="#" class="brand">
+        <span class="brand-badge">MU</span>
+        <span class="brand-name">UMAR.</span>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#flagships">Flagships</a></li>
+        <li><a href="#matrix">Matrix</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <span class="status-pill"><span class="dot-green"></span> Available</span>
+        <a href="#contact" class="dispatch-btn">DISPATCH →</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="container hero">
+    <div>
+      <div class="eyebrow">PORTFOLIO</div>
+      <div class="hello-line">Hello, I'm</div>
+      <h1 class="hero-name">UMAR<span>.</span></h1>
+      <div class="role-tag">
+        <span class="dot-crimson"></span>
+        AI TRAINER &amp; PROMPT ENGINEER
+      </div>
+      <p class="hero-desc">
+        Motivated B.Tech Artificial Intelligence &amp; Data Science student with foundational Python, C, and Pandas skills—focused on prompt quality, AI response evaluation, language-focused feedback, and data annotation.
+      </p>
+
+      <div class="cta-row">
+        <a href="#contact" class="btn-primary">INITIATE DISPATCH</a>
+        <a href="#flagships" class="btn-secondary">EXPLORE ARCHITECTURE</a>
+      </div>
+
+      <div class="hero-metrics">
+        <div class="metric-box">
+          <div class="metric-val">7.698</div>
+          <div class="metric-label">Current CGPA (4th Sem)</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">4 Langs</div>
+          <div class="metric-label">Tamil • EN • AR • JP</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-val">GenAI</div>
+          <div class="metric-label">Prompt &amp; Eval Focus</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Right Column -->
+    <div class="hero-right">
+      <div class="identity-card">
+        <div class="photo-stage">
+          <button type="button" class="upload-trigger" onclick="document.getElementById('photoInput').click()">
+            Load / Change Photo
+          </button>
+          <input type="file" id="photoInput" accept="image/*" style="display:none" />
+
+          <!-- Loads profile.jpg if in same folder, otherwise triggers fallback -->
+          <img id="userPhoto" src="profile.jpg" alt="Mohammed Umar N" onerror="this.style.display='none'; document.getElementById('photoFallback').classList.add('active')" />
+
+          <div id="photoFallback" class="photo-fallback">
+            <div class="mono" style="color: var(--crimson-bright); font-size: 0.82rem;">[ PHOTO NOT FOUND: profile.jpg ]</div>
+            <p style="font-size: 0.85rem; color: var(--muted);">
+              Put your photo as <strong>profile.jpg</strong> in this folder, OR click below to load it right now:
+            </p>
+            <button type="button" class="btn-primary" onclick="document.getElementById('photoInput').click()">
+              SELECT YOUR PHOTO
+            </button>
+          </div>
+        </div>
+
+        <div class="identity-footer">
+          <div>
+            <strong>Mohammed Umar N</strong>
+            <span class="mono" style="font-size: 0.75rem; color: var(--dim);">Virudhunagar, Tamil Nadu</span>
+          </div>
+          <span class="active-tag"><span class="dot-crimson"></span> B.TECH AI &amp; DS ACTIVE</span>
+        </div>
+      </div>
+
+      <div class="runtime-card">
+        <div class="runtime-code">01. EVALUATION</div>
+        <h4>AI Response Evaluation</h4>
+        <p>Language-focused feedback, accuracy checks, and prompt quality review.</p>
+      </div>
+
+      <div class="runtime-card">
+        <div class="runtime-code">02. ANNOTATION</div>
+        <h4>Data Annotation &amp; Sentiment</h4>
+        <p>Structured labeling workflows and hybrid sentiment modeling with Python &amp; Pandas.</p>
+      </div>
+
+      <div class="runtime-card">
+        <div class="runtime-code">03. GENERATION</div>
+        <h4>Prompt Engineering</h4>
+        <p>Python-based Generative AI assistant engineering for context-aware query handling.</p>
+      </div>
+
+      <div class="tech-strip">
+        <span class="tech-chip">Python</span>
+        <span class="tech-chip">Java</span>
+        <span class="tech-chip">C</span>
+        <span class="tech-chip">Pandas</span>
+        <span class="tech-chip">HTML</span>
+        <span class="tech-chip">Prompt Engineering</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 01: About -->
+  <div class="divider"></div>
+  <section class="container" id="about">
+    <div class="sec-index">// 01.00 SEC_ABOUT INDEX [01 / 04]</div>
+    <div class="sec-kicker">ENGINEER PROFILE</div>
+    <h2 class="sec-title">Background &amp; Philosophy</h2>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          I am <strong>Mohammed Umar N</strong> — a B.Tech Artificial Intelligence and Data Science student at
+          <strong>Kongunadu College of Engineering and Technology (KNCET)</strong> (2025 – 2029 Expected, 2nd Year / 4th Semester, CGPA: 7.698).
+        </p>
+        <p>
+          My technical foundation spans Python, C Programming, Java, HTML, and Pandas. Alongside my coursework, I completed an academic project on a <strong>Hybrid Sentiment Analysis Model for Twitter Data</strong> and built an <strong>AI-Powered Text &amp; Prompt Assistant</strong>.
+        </p>
+
+        <div class="quote-box">
+          "I focus on improving AI reliability through structured prompt engineering, language-focused feedback, response evaluation, and clean data annotation."
+        </div>
+      </div>
+
+      <div class="pillars">
+        <div class="pillar-card">
+          <div class="pillar-num">01</div>
+          <div>
+            <h4>Prompt Quality &amp; Context</h4>
+            <p>Designing clear, structured prompts so Generative AI systems produce accurate, context-aware outputs.</p>
+          </div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">02</div>
+          <div>
+            <h4>AI Response Evaluation</h4>
+            <p>Reviewing model outputs with language-focused feedback across Tamil, English, Arabic, and basic Japanese awareness.</p>
+          </div>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">03</div>
+          <div>
+            <h4>Continuous AI Development</h4>
+            <p>Currently pursuing Prompt Engineering for Generative AI while building practical Python and data workflows.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 02: Flagship Deployments -->
+  <div class="divider"></div>
+  <section class="container" id="flagships">
+    <div class="sec-kicker">ARCHITECTURAL SHOWCASE</div>
+    <h2 class="sec-title">Flagship Deployments</h2>
+    <p class="sec-sub">Practical AI projects and prompt-engineering systems built with Python, Pandas, and Generative AI.</p>
+
+    <div class="flagship-main">
+      <div class="flagship-top">
+        <span class="flagship-badge">● CORE PROJECT</span>
+        <span class="hardware-line">Stack: Python • Generative AI • Prompt Engineering</span>
+      </div>
+      <h3>AI-Powered Text &amp; Prompt Assistant</h3>
+      <p style="color: var(--muted);">
+        Developed a Python-based Generative AI assistant using prompt-engineering techniques to produce context-aware responses and improve user query handling.
+      </p>
+
+      <div class="flagship-stats">
+        <div class="f-stat">
+          <strong>Python</strong>
+          <span>Core Runtime</span>
+        </div>
+        <div class="f-stat">
+          <strong>GenAI</strong>
+          <span>Model Integration</span>
+        </div>
+        <div class="f-stat">
+          <strong>Prompting</strong>
+          <span>Context Framing</span>
+        </div>
+        <div class="f-stat">
+          <strong>Query QA</strong>
+          <span>Response Handling</span>
+        </div>
+      </div>
+
+      <div class="stack-header">
+        <span>4-STAGE PROMPT ARCHITECTURE</span>
+        <span>Click a layer to inspect workflow</span>
+      </div>
+
+      <div class="layer-tabs">
+        <button class="layer-btn active" onclick="selectLayer(0, this)">L1: Query Intake</button>
+        <button class="layer-btn" onclick="selectLayer(1, this)">L2: Prompt Framing</button>
+        <button class="layer-btn" onclick="selectLayer(2, this)">L3: GenAI Execution</button>
+        <button class="layer-btn" onclick="selectLayer(3, this)">L4: Response Review</button>
+      </div>
+
+      <div class="layer-detail" id="layerDetail">
+        <div class="layer-code">LAYER 01 // INPUT PARSING</div>
+        <h4>User Query Normalization</h4>
+        <p>Captures user requests in Python and cleans raw text inputs before applying structured prompt templates.</p>
+      </div>
+    </div>
+
+    <div class="sub-flagships">
+      <div class="sub-card">
+        <div>
+          <div class="sub-cat">NLP // ACADEMIC PROJECT</div>
+          <h4>Hybrid Sentiment Analysis Model (Twitter Data)</h4>
+          <p>Academic data science project analyzing Twitter datasets using Python and Pandas to classify public sentiment accurately.</p>
+          <ul class="sub-list">
+            <li>Dataset preprocessing &amp; cleaning via Pandas</li>
+            <li>Hybrid sentiment scoring workflow</li>
+            <li>Structured evaluation of text polarity</li>
+          </ul>
+        </div>
+        <div class="tech-strip">
+          <span class="tech-chip">Python</span>
+          <span class="tech-chip">Pandas</span>
+          <span class="tech-chip">Sentiment Analysis</span>
+        </div>
+      </div>
+
+      <div class="sub-card">
+        <div>
+          <div class="sub-cat">AI TRAINER // QUALITY PIPELINE</div>
+          <h4>Prompt Quality &amp; Response Evaluation Focus</h4>
+          <p>Core readiness for AI Trainer roles centered on human-in-the-loop quality review, feedback, and annotation.</p>
+          <ul class="sub-list">
+            <li>Prompt quality review &amp; edge-case testing</li>
+            <li>Language-focused feedback (Tamil / English / Arabic)</li>
+            <li>Consistent data annotation standards</li>
+          </ul>
+        </div>
+        <div class="tech-strip">
+          <span class="tech-chip">AI Evaluation</span>
+          <span class="tech-chip">Data Annotation</span>
+          <span class="tech-chip">Prompt Review</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 03: Systems Matrix -->
+  <div class="divider"></div>
+  <section class="container" id="matrix">
+    <div class="sec-kicker">ENGINEERING INDEX</div>
+    <h2 class="sec-title">The Systems Matrix</h2>
+    <p class="sec-sub">Filterable breakdown of technical skills, AI focus areas, academic credentials, and spoken languages.</p>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterMatrix('all', this)">All Systems (6)</button>
+      <button class="filter-btn" onclick="filterMatrix('ai', this)">AI &amp; Prompting</button>
+      <button class="filter-btn" onclick="filterMatrix('code', this)">Programming &amp; Web</button>
+      <button class="filter-btn" onclick="filterMatrix('edu', this)">Academics &amp; Languages</button>
+    </div>
+
+    <div class="matrix-grid">
+      <div class="sys-card" data-cat="code">
+        <div class="sys-head">
+          <span class="sys-domain">Core Programming</span>
+          <span class="sys-id">#SYS-01</span>
+        </div>
+        <h4>Python, Java, C &amp; Pandas</h4>
+        <p>Foundational programming and data manipulation capability used across academic coursework and AI scripts.</p>
+        <div class="tech-strip">
+          <span class="tech-chip">Python</span>
+          <span class="tech-chip">Java</span>
+          <span class="tech-chip">C</span>
+          <span class="tech-chip">Pandas</span>
+        </div>
+      </div>
+
+      <div class="sys-card" data-cat="code">
+        <div class="sys-head">
+          <span class="sys-domain">Web Technology</span>
+          <span class="sys-id">#SYS-02</span>
+        </div>
+        <h4>HTML Structure &amp; Markup</h4>
+        <p>Semantic web markup skills for organizing clean technical interfaces and web-based project views.</p>
+        <div class="tech-strip">
+          <span class="tech-chip">HTML</span>
+        </div>
+      </div>
+
+      <div class="sys-card" data-cat="ai">
+        <div class="sys-head">
+          <span class="sys-domain">Generative AI</span>
+          <span class="sys-id">#SYS-03</span>
+        </div>
+        <h4>Generative AI &amp; Prompt Engineering</h4>
+        <p>Prompt design techniques to improve context awareness, instruction following, and query handling.</p>
+        <div class="tech-strip">
+          <span class="tech-chip">GenAI Fundamentals</span>
+          <span class="tech-chip">Prompt Engineering</span>
+        </div>
+      </div>
+
+      <div class="sys-card" data-cat="ai">
+        <div class="sys-head">
+          <span class="sys-domain">AI Training Focus</span>
+          <span class="sys-id">#SYS-04</span>
+        </div>
+        <h4>Evaluation &amp; Data Annotation</h4>
+        <p>Dedicated focus on AI response evaluation, data annotation accuracy, and prompt quality review.</p>
+        <div class="tech-strip">
+          <span class="tech-chip">Response Eval</span>
+          <span class="tech-chip">Annotation</span>
+          <span class="tech-chip">QA Review</span>
+        </div>
+      </div>
+
+      <div class="sys-card" data-cat="edu">
+        <div class="sys-head">
+          <span class="sys-domain">Education &amp; Cert</span>
+          <span class="sys-id">#SYS-05</span>
+        </div>
+        <h4>B.Tech AI &amp; DS — KNCET</h4>
+        <p>Kongunadu College of Engineering and Technology (2025–2029 Expected) | 2nd Year, 4th Sem | CGPA: 7.698. Currently pursuing Prompt Engineering for Generative AI.</p>
+        <div class="tech-strip">
+          <span class="tech-chip">CGPA 7.698</span>
+          <span class="tech-chip">GenAI Cert (Pursuing)</span>
+        </div>
+      </div>
+
+      <div class="sys-card" data-cat="edu">
+        <div class="sys-head">
+          <span class="sys-domain">Multilingual</span>
+          <span class="sys-id">#SYS-06</span>
+        </div>
+        <h4>Language Proficiency Matrix</h4>
+        <p>Multilingual capability supporting language-focused AI feedback and cross-lingual evaluation tasks.</p>
+        <div class="tech-strip">
+          <span class="tech-chip">Tamil (Fluent)</span>
+          <span class="tech-chip">English (Fluent)</span>
+          <span class="tech-chip">Arabic (Intermediate R/W)</span>
+          <span class="tech-chip">Japanese (Basic)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 04: Direct Connect -->
+  <div class="divider"></div>
+  <section class="container" id="contact">
+    <div class="contact-box">
+      <div class="sec-kicker">DIRECT CONNECT</div>
+      <h2>Let's Build a Smarter Tomorrow Together.</h2>
+      <p>
+        Open to AI Trainer, Generative AI, Prompt Quality Review, and Data Annotation opportunities.
+      </p>
+
+      <div class="email-bar">
+        <span class="email-text" id="emailAddr">mdumar18@gmail.com</span>
+        <button class="copy-btn" onclick="copyEmail()">Copy Email Address</button>
+      </div>
+
+      <div class="social-row">
+        <a href="tel:+919876543210">+91 9876543210</a>
+        <span>•</span>
+        <span>Virudhunagar, Tamil Nadu</span>
+        <span>•</span>
+        <!-- Replace with your real GitHub & LinkedIn links -->
+        <a href="https://github.com" target="_blank">GitHub ↗</a>
+        <span>•</span>
+        <a href="https://linkedin.com" target="_blank">LinkedIn ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2026 Mohammed Umar N. Designed with Noir &amp; Crimson Op-Art. Built from first principles.
+  </footer>
+
+  <div class="toast" id="toast">✓ Email copied to clipboard: mdumar18@gmail.com</div>
+
+  <script>
+    // 1. Photo handler (loads saved photo from localStorage or lets user pick from device)
+    const userPhoto = document.getElementById('userPhoto');
+    const photoFallback = document.getElementById('photoFallback');
+    const photoInput = document.getElementById('photoInput');
+
+    const savedPhoto = localStorage.getItem('umar_portfolio_photo');
+    if (savedPhoto) {
+      userPhoto.src = savedPhoto;
+      userPhoto.style.display = 'block';
+      photoFallback.classList.remove('active');
+    }
+
+    photoInput.addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        const dataUrl = evt.target.result;
+        userPhoto.src = dataUrl;
+        userPhoto.style.display = 'block';
+        photoFallback.classList.remove('active');
+        try {
+          localStorage.setItem('umar_portfolio_photo', dataUrl);
+        } catch (err) {}
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // 2. Interactive 4-Stage Architecture Tabs
+    const layers = [
+      {
+        code: "LAYER 01 // INPUT PARSING",
+        title: "User Query Normalization",
+        desc: "Captures user requests in Python and cleans raw text inputs before applying structured prompt templates."
+      },
+      {
+        code: "LAYER 02 // PROMPT FRAMING",
+        title: "Context-Aware Prompt Engineering",
+        desc: "Wraps user queries with clear instructions, constraints, and role context to guide Generative AI output quality."
+      },
+      {
+        code: "LAYER 03 // MODEL EXECUTION",
+        title: "Generative AI Response Synthesis",
+        desc: "Executes the engineered prompt pipeline in Python to generate coherent, task-aligned responses."
+      },
+      {
+        code: "LAYER 04 // QUALITY REVIEW",
+        title: "Output Evaluation & Refinement",
+        desc: "Evaluates accuracy, relevance, and clarity—ensuring improved query handling across diverse user prompts."
+      }
+    ];
+
+    function selectLayer(idx, btn) {
+      document.querySelectorAll('.layer-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const box = document.getElementById('layerDetail');
+      box.innerHTML = `
+        <div class="layer-code">${layers[idx].code}</div>
+        <h4>${layers[idx].title}</h4>
+        <p>${layers[idx].desc}</p>
+      `;
+    }
+
+    // 3. Filterable Systems Matrix
+    function filterMatrix(cat, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.sys-card').forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+
+    // 4. Copy Email with Toast
+    function copyEmail() {
+      const email = document.getElementById('emailAddr').innerText;
+      navigator.clipboard.writeText(email);
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+  </script>
+</body>
+</html>
